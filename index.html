@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BelajarCerdas – Belajar Seru untuk Anak SD</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+  /* ===== CSS VARIABLES ===== */
+  :root {
+    --blue:     #4A90E2;
+    --blue-dark:#2E6FBB;
+    --blue-light:#E8F3FF;
+    --yellow:   #FFD700;
+    --yellow-dark:#E6C200;
+    --green:    #4CAF50;
+    --green-light:#E8F5E9;
+    --orange:   #FF7043;
+    --purple:   #9C27B0;
+    --pink:     #FF4081;
+    --white:    #FFFFFF;
+    --bg:       #F0F8FF;
+    --text:     #2D3748;
+    --text-muted:#718096;
+    --radius:   20px;
+    --radius-lg:32px;
+    --shadow:   0 8px 32px rgba(74,144,226,0.15);
+    --shadow-lg:0 16px 48px rgba(74,144,226,0.25);
+    --font-main:'Baloo 2', cursive;
+    --font-body:'Nunito', sans-serif;
+  }
+
+  /* ===== RESET ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    font-size: 17px;
+    color: var(--text);
+    background: var(--bg);
+    overflow-x: hidden;
+  }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; }
+  ul { list-style: none; }
+
+  /* ===== UTILITY ===== */
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-family: var(--font-main);
+    font-size: 1rem; font-weight: 700;
+    cursor: pointer; border: none;
+    transition: transform .2s, box-shadow .2s, background .2s;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary   { background: var(--blue);   color: var(--white); box-shadow: 0 4px 20px rgba(74,144,226,.4); }
+  .btn-yellow    { background: var(--yellow);  color: #333;         box-shadow: 0 4px 20px rgba(255,215,0,.4); }
+  .btn-green     { background: var(--green);   color: var(--white); box-shadow: 0 4px 20px rgba(76,175,80,.4); }
+  .btn-outline   { background: transparent; color: var(--blue); border: 2.5px solid var(--blue); }
+  .btn-outline:hover { background: var(--blue); color: white; }
+  .btn-white     { background: var(--white); color: var(--blue-dark); box-shadow: 0 4px 20px rgba(0,0,0,.1); }
+  .section-tag {
+    display: inline-block;
+    background: var(--blue-light);
+    color: var(--blue-dark);
+    font-family: var(--font-main);
+    font-weight: 700; font-size: .85rem;
+    padding: 6px 18px; border-radius: 50px;
+    margin-bottom: 12px; letter-spacing: .5px;
+  }
+  .section-title {
+    font-family: var(--font-main);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800; line-height: 1.25;
+    color: var(--text);
+  }
+  .section-sub {
+    color: var(--text-muted);
+    font-size: 1.05rem; line-height: 1.7;
+    max-width: 560px;
+  }
+
+  /* ===== REVEAL ANIMATION ===== */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left  { opacity:0; transform:translateX(-40px); transition: opacity .6s ease,transform .6s ease; }
+  .reveal-right { opacity:0; transform:translateX( 40px); transition: opacity .6s ease,transform .6s ease; }
+  .reveal-left.visible, .reveal-right.visible { opacity:1; transform:translateX(0); }
+
+  /* ===== FLOATING ANIMATIONS ===== */
+  @keyframes float1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
+  @keyframes float2 { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-14px) rotate(8deg)} }
+  @keyframes float3 { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-20px) scale(1.05)} }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  @keyframes spin   { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+  @keyframes pulse  { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+  @keyframes wiggle { 0%,100%{transform:rotate(0deg)} 25%{transform:rotate(-6deg)} 75%{transform:rotate(6deg)} }
+
+  /* ===== NAVBAR ===== */
+  #navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    padding: 16px 0;
+    transition: background .3s, box-shadow .3s, padding .3s;
+  }
+  #navbar.scrolled {
+    background: rgba(255,255,255,.97);
+    box-shadow: 0 4px 24px rgba(74,144,226,.15);
+    padding: 10px 0;
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-main); font-size: 1.4rem; font-weight: 800;
+    color: var(--blue-dark);
+  }
+  .nav-logo .logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 4px 12px rgba(74,144,226,.4);
+  }
+  .nav-menu { display: flex; align-items: center; gap: 4px; }
+  .nav-menu a {
+    font-family: var(--font-main); font-weight: 600; font-size: .95rem;
+    padding: 8px 16px; border-radius: 50px; color: var(--text);
+    transition: background .2s, color .2s;
+  }
+  .nav-menu a:hover { background: var(--blue-light); color: var(--blue-dark); }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .nav-right .btn { padding: 10px 22px; font-size: .9rem; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; }
+  .hamburger span { display: block; width: 26px; height: 3px; background: var(--blue-dark); border-radius: 4px; transition: .3s; }
+  .mobile-menu {
+    display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(255,255,255,.98); z-index: 998;
+    flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--font-main); font-size: 1.4rem; font-weight: 700;
+    color: var(--text); padding: 12px 32px; border-radius: 50px;
+    transition: background .2s, color .2s;
+  }
+  .mobile-menu a:hover { background: var(--blue-light); color: var(--blue-dark); }
+  .mobile-close {
+    position: absolute; top: 24px; right: 24px;
+    font-size: 2rem; cursor: pointer; color: var(--blue-dark);
+  }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #daeeff 0%, #fffbe6 50%, #e8f5e9 100%);
+    display: flex; align-items: center;
+    padding: 120px 0 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-deco {
+    position: absolute; border-radius: 50%; opacity: .35; pointer-events: none;
+  }
+  .hero-deco-1 { width:380px;height:380px; background:var(--blue);   top:-120px; right:-60px;  animation:float1 6s ease-in-out infinite; }
+  .hero-deco-2 { width:220px;height:220px; background:var(--yellow); bottom:-60px; left:-40px; animation:float2 7s ease-in-out infinite; }
+  .hero-deco-3 { width:140px;height:140px; background:var(--green);  top:30%;  right:10%;    animation:float3 5s ease-in-out infinite; }
+  .hero-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 48px; position: relative; z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,215,0,.25); border: 2px solid var(--yellow);
+    color: #7a6000; font-weight: 700; font-size: .9rem;
+    padding: 8px 18px; border-radius: 50px; margin-bottom: 20px;
+    animation: bounce 2.5s ease-in-out infinite;
+  }
+  .hero-title {
+    font-family: var(--font-main);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800; line-height: 1.2;
+    color: var(--text); margin-bottom: 18px;
+  }
+  .hero-title span { color: var(--blue); }
+  .hero-title .highlight {
+    position: relative; display: inline-block;
+  }
+  .hero-title .highlight::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 8px;
+    background: var(--yellow);
+    border-radius: 4px; z-index: -1;
+  }
+  .hero-desc { font-size: 1.1rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 32px; max-width: 480px; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-stats {
+    display: flex; gap: 24px; margin-top: 36px; flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: var(--font-main); font-size: 1.8rem; font-weight: 800;
+    color: var(--blue-dark);
+  }
+  .stat-label { font-size: .8rem; color: var(--text-muted); font-weight: 600; }
+
+  /* Hero Illustration */
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+  }
+  .hero-scene {
+    width: 100%; max-width: 480px;
+    position: relative;
+  }
+  .floating-badge {
+    position: absolute;
+    background: white; border-radius: 16px;
+    padding: 10px 16px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.12);
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--font-main); font-weight: 700; font-size: .85rem;
+    white-space: nowrap;
+  }
+  .badge-score  { top: 10%; left: -5%;  animation: float1 4s ease-in-out infinite; }
+  .badge-level  { bottom: 15%; right: -5%; animation: float2 5s ease-in-out infinite; }
+  .badge-streak { top: 55%; left: -8%;  animation: float3 6s ease-in-out infinite; }
+
+  /* ===== FEATURES ===== */
+  #features {
+    padding: 100px 0;
+    background: white;
+  }
+  .features-head { text-align: center; margin-bottom: 56px; }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .feature-card {
+    background: white;
+    border: 2.5px solid #eef2ff;
+    border-radius: var(--radius-lg);
+    padding: 36px 28px;
+    text-align: center;
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+    position: relative; overflow: hidden;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 5px;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  .feature-card:nth-child(1)::before { background: var(--blue); }
+  .feature-card:nth-child(2)::before { background: var(--yellow); }
+  .feature-card:nth-child(3)::before { background: var(--green); }
+  .feature-card:nth-child(4)::before { background: var(--orange); }
+  .feature-card:nth-child(5)::before { background: var(--purple); }
+  .feature-card:nth-child(6)::before { background: var(--pink); }
+  .feature-card:hover { transform: translateY(-8px); border-color: transparent; box-shadow: var(--shadow-lg); }
+  .feature-icon {
+    width: 72px; height: 72px;
+    border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; margin: 0 auto 20px;
+    animation: pulse 3s ease-in-out infinite;
+  }
+  .fi-1 { background: #EBF4FF; }
+  .fi-2 { background: #FFFDE7; }
+  .fi-3 { background: #E8F5E9; }
+  .fi-4 { background: #FFF3E0; }
+  .fi-5 { background: #F3E5F5; }
+  .fi-6 { background: #FCE4EC; }
+  .feature-title {
+    font-family: var(--font-main); font-size: 1.1rem; font-weight: 700;
+    color: var(--text); margin-bottom: 10px;
+  }
+  .feature-desc { color: var(--text-muted); font-size: .92rem; line-height: 1.6; }
+
+  /* ===== HOW IT WORKS ===== */
+  #howto {
+    padding: 100px 0;
+    background: linear-gradient(180deg, var(--blue-light) 0%, #fffde7 100%);
+  }
+  .howto-head { text-align: center; margin-bottom: 64px; }
+  .steps-row {
+    display: flex; align-items: flex-start; gap: 0;
+    position: relative;
+  }
+  .step-connector {
+    flex: 1; height: 4px; margin-top: 44px;
+    background: linear-gradient(90deg, var(--blue), var(--yellow));
+    border-radius: 4px; position: relative;
+  }
+  .step-connector::after {
+    content: '▶';
+    position: absolute; right: -8px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--yellow); font-size: 1.1rem;
+  }
+  .step-item {
+    flex: 0 0 240px; text-align: center;
+    padding: 0 12px;
+  }
+  .step-num {
+    width: 88px; height: 88px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-main); font-size: 2.5rem; font-weight: 800;
+    color: white;
+    margin: 0 auto 20px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.15);
+    animation: float1 4s ease-in-out infinite;
+  }
+  .step-num-1 { background: linear-gradient(135deg, var(--blue), var(--blue-dark)); animation-delay: 0s; }
+  .step-num-2 { background: linear-gradient(135deg, #FFB300, var(--yellow-dark)); animation-delay: .8s; }
+  .step-num-3 { background: linear-gradient(135deg, var(--green), #2E7D32);         animation-delay: 1.6s; }
+  .step-icon { font-size: 2.2rem; margin-bottom: 12px; }
+  .step-title { font-family: var(--font-main); font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+  .step-desc { color: var(--text-muted); font-size: .9rem; line-height: 1.6; }
+
+  /* ===== PREVIEW DASHBOARD ===== */
+  #preview {
+    padding: 100px 0;
+    background: white;
+  }
+  .preview-head { text-align: center; margin-bottom: 48px; }
+  .tab-btns {
+    display: flex; justify-content: center; gap: 12px; margin-bottom: 36px;
+  }
+  .tab-btn {
+    padding: 12px 28px; border-radius: 50px;
+    font-family: var(--font-main); font-weight: 700; font-size: 1rem;
+    cursor: pointer; border: 2.5px solid var(--blue);
+    color: var(--blue); background: white;
+    transition: all .25s;
+  }
+  .tab-btn.active { background: var(--blue); color: white; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .mock-browser {
+    background: white; border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(74,144,226,.2);
+    overflow: hidden; border: 2px solid #e8f0fe;
+    max-width: 900px; margin: 0 auto;
+  }
+  .mock-topbar {
+    background: #f1f3f4; padding: 14px 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .mock-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .mock-dot-r { background: #FF5F57; }
+  .mock-dot-y { background: #FFBD2E; }
+  .mock-dot-g { background: #28C840; }
+  .mock-url {
+    flex: 1; background: white; border-radius: 8px;
+    padding: 6px 16px; font-size: .85rem; color: var(--text-muted);
+    margin-left: 8px;
+  }
+  .mock-body { display: flex; min-height: 420px; }
+  .mock-sidebar {
+    width: 200px; background: linear-gradient(180deg, var(--blue) 0%, var(--blue-dark) 100%);
+    padding: 24px 16px; display: flex; flex-direction: column; gap: 8px;
+    flex-shrink: 0;
+  }
+  .mock-avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: rgba(255,255,255,.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; margin: 0 auto 16px;
+    border: 3px solid rgba(255,255,255,.5);
+  }
+  .mock-nav-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px; border-radius: 12px;
+    color: rgba(255,255,255,.75);
+    font-size: .85rem; font-weight: 600; cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .mock-nav-item:hover, .mock-nav-item.active { background: rgba(255,255,255,.2); color: white; }
+  .mock-main { flex: 1; padding: 24px; overflow: hidden; }
+  .mock-section-title { font-family: var(--font-main); font-weight: 700; font-size: 1rem; margin-bottom: 16px; color: var(--text); }
+
+  /* Student mock */
+  .mock-progress-bar { height: 12px; background: #e8f0fe; border-radius: 8px; overflow: hidden; margin-bottom: 20px; }
+  .mock-progress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--green)); border-radius: 8px; transition: width 1s ease; }
+  .mock-question {
+    background: var(--blue-light); border-radius: 14px; padding: 16px 20px; margin-bottom: 14px;
+  }
+  .mock-q-text { font-weight: 600; margin-bottom: 12px; font-size: .9rem; }
+  .mock-options { display: flex; flex-direction: column; gap: 8px; }
+  .mock-opt {
+    display: flex; align-items: center; gap: 10px;
+    background: white; padding: 8px 14px; border-radius: 10px;
+    font-size: .85rem; cursor: pointer;
+    border: 2px solid transparent; transition: border-color .2s;
+  }
+  .mock-opt:hover { border-color: var(--blue); }
+  .mock-opt.selected { border-color: var(--blue); background: var(--blue-light); }
+  .mock-opt-letter {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--blue); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .75rem; font-weight: 700; flex-shrink: 0;
+  }
+  .mock-submit { margin-top: 16px; }
+
+  /* Teacher mock */
+  .mock-table { width: 100%; border-collapse: collapse; font-size: .83rem; }
+  .mock-table th {
+    background: var(--blue); color: white;
+    padding: 10px 14px; text-align: left;
+  }
+  .mock-table td { padding: 9px 14px; border-bottom: 1px solid #f0f4ff; }
+  .mock-table tr:hover td { background: var(--blue-light); }
+  .score-badge {
+    display: inline-block; padding: 3px 10px; border-radius: 20px;
+    font-size: .78rem; font-weight: 700;
+  }
+  .score-a { background: #E8F5E9; color: var(--green); }
+  .score-b { background: #E3F2FD; color: var(--blue); }
+  .score-c { background: #FFF8E1; color: #F57F17; }
+  .mock-export-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 16px; padding: 10px 20px; border-radius: 50px;
+    background: var(--green); color: white; font-weight: 700; font-size: .85rem;
+    cursor: pointer; border: none; transition: transform .2s, box-shadow .2s;
+  }
+  .mock-export-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(76,175,80,.35); }
+  .mock-answer-key {
+    background: #FFF8E1; border-radius: 12px; padding: 14px 16px; margin-bottom: 14px;
+  }
+  .mock-answer-key h4 { font-size: .88rem; font-weight: 700; margin-bottom: 10px; color: #F57F17; }
+  .answer-row {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .answer-chip {
+    background: white; border: 2px solid #FFD700; border-radius: 8px;
+    padding: 4px 10px; font-size: .78rem; font-weight: 700; color: #7a6000;
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  #testimonials {
+    padding: 100px 0;
+    background: linear-gradient(180deg, #fffde7 0%, #e8f5e9 100%);
+  }
+  .testi-head { text-align: center; margin-bottom: 56px; }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .testi-card {
+    background: white; border-radius: var(--radius-lg); padding: 32px 28px;
+    box-shadow: var(--shadow);
+    position: relative; overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+  }
+  .testi-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .testi-card::before {
+    content: '"';
+    position: absolute; top: -10px; right: 20px;
+    font-size: 8rem; font-family: Georgia, serif;
+    color: var(--blue-light); line-height: 1; z-index: 0;
+  }
+  .testi-stars { font-size: 1.2rem; margin-bottom: 14px; }
+  .testi-text { color: var(--text-muted); line-height: 1.7; font-size: .95rem; position: relative; z-index: 1; margin-bottom: 20px; }
+  .testi-author { display: flex; align-items: center; gap: 14px; }
+  .testi-avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+  }
+  .av-1 { background: #BBDEFB; }
+  .av-2 { background: #FFF9C4; }
+  .av-3 { background: #C8E6C9; }
+  .testi-name { font-family: var(--font-main); font-weight: 700; font-size: 1rem; }
+  .testi-role { font-size: .8rem; color: var(--text-muted); }
+
+  /* ===== PRICING ===== */
+  #pricing {
+    padding: 100px 0;
+    background: white;
+  }
+  .pricing-head { text-align: center; margin-bottom: 56px; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .pricing-card {
+    background: white; border: 2.5px solid #eef2ff; border-radius: var(--radius-lg);
+    padding: 40px 32px; text-align: center;
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+    position: relative;
+  }
+  .pricing-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+  .pricing-card.popular {
+    border-color: var(--blue);
+    box-shadow: var(--shadow-lg);
+    transform: scale(1.04);
+  }
+  .popular-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    color: white; padding: 6px 20px; border-radius: 50px;
+    font-family: var(--font-main); font-size: .82rem; font-weight: 700;
+    white-space: nowrap;
+  }
+  .pricing-icon { font-size: 2.8rem; margin-bottom: 16px; animation: float1 5s ease-in-out infinite; }
+  .pricing-name {
+    font-family: var(--font-main); font-size: 1.2rem; font-weight: 700;
+    margin-bottom: 8px; color: var(--text);
+  }
+  .pricing-price {
+    font-family: var(--font-main); font-size: 2.8rem; font-weight: 800;
+    color: var(--blue-dark); line-height: 1;
+    margin-bottom: 4px;
+  }
+  .pricing-price span { font-size: 1rem; font-weight: 600; color: var(--text-muted); }
+  .pricing-period { font-size: .85rem; color: var(--text-muted); margin-bottom: 24px; }
+  .pricing-divider { border: none; border-top: 2px dashed #eef2ff; margin: 20px 0; }
+  .pricing-features { text-align: left; margin-bottom: 28px; display: flex; flex-direction: column; gap: 10px; }
+  .pricing-feat {
+    display: flex; align-items: center; gap: 10px;
+    font-size: .9rem; color: var(--text);
+  }
+  .feat-check { color: var(--green); font-size: 1rem; flex-shrink: 0; }
+  .feat-x     { color: #CBD5E0;      font-size: 1rem; flex-shrink: 0; }
+
+  /* ===== CTA SECTION ===== */
+  #cta {
+    padding: 100px 0;
+    background: linear-gradient(135deg, var(--blue-dark) 0%, #1a4a8a 50%, #0d3573 100%);
+    position: relative; overflow: hidden;
+    text-align: center;
+  }
+  .cta-deco {
+    position: absolute; border-radius: 50%; opacity: .1; pointer-events: none;
+  }
+  .cta-deco-1 { width:400px;height:400px; background:var(--yellow); top:-150px; left:-100px; }
+  .cta-deco-2 { width:300px;height:300px; background:var(--green);  bottom:-100px; right:-80px; animation:float1 8s infinite; }
+  .cta-tag {
+    display: inline-block;
+    background: rgba(255,215,0,.2);
+    color: var(--yellow); border: 2px solid rgba(255,215,0,.4);
+    font-weight: 700; font-size: .9rem;
+    padding: 8px 20px; border-radius: 50px; margin-bottom: 20px;
+  }
+  .cta-title {
+    font-family: var(--font-main); font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800; color: white; line-height: 1.3; margin-bottom: 20px;
+  }
+  .cta-title span { color: var(--yellow); }
+  .cta-desc { color: rgba(255,255,255,.8); font-size: 1.05rem; max-width: 520px; margin: 0 auto 36px; line-height: 1.7; }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .cta-note { margin-top: 20px; color: rgba(255,255,255,.6); font-size: .85rem; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #0f2140;
+    color: rgba(255,255,255,.7);
+    padding: 64px 0 32px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px; margin-bottom: 48px;
+  }
+  .footer-brand .nav-logo { color: white; margin-bottom: 14px; display: flex; }
+  .footer-brand p { font-size: .9rem; line-height: 1.7; margin-bottom: 20px; }
+  .social-links { display: flex; gap: 10px; }
+  .social-link {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: rgba(255,255,255,.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; transition: background .2s, transform .2s;
+    cursor: pointer;
+  }
+  .social-link:hover { background: var(--blue); transform: translateY(-3px); }
+  .footer-col h4 {
+    font-family: var(--font-main); font-size: 1rem; font-weight: 700;
+    color: white; margin-bottom: 16px;
+  }
+  .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a {
+    font-size: .88rem; color: rgba(255,255,255,.6);
+    transition: color .2s, transform .2s;
+    display: inline-block;
+  }
+  .footer-col ul li a:hover { color: var(--yellow); transform: translateX(4px); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p { font-size: .85rem; }
+  .footer-badge {
+    display: flex; align-items: center; gap: 8px;
+    font-size: .82rem; color: rgba(255,255,255,.5);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid   { grid-template-columns: 1fr 1fr; }
+    .mock-sidebar  { width: 160px; }
+  }
+  @media (max-width: 768px) {
+    .nav-menu, .nav-right { display: none; }
+    .hamburger { display: flex; }
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero-btns  { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-visual { display: none; }
+    .steps-row  { flex-direction: column; align-items: center; gap: 28px; }
+    .step-connector { display: none; }
+    .testi-grid  { grid-template-columns: 1fr; }
+    .pricing-grid{ grid-template-columns: 1fr; }
+    .pricing-card.popular { transform: scale(1); }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .mock-body  { flex-direction: column; }
+    .mock-sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; padding: 12px; gap: 4px; }
+    .mock-avatar { display: none; }
+    .features-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .hero-btns { flex-direction: column; align-items: center; }
+    .cta-btns  { flex-direction: column; align-items: center; }
+    .tab-btns  { flex-direction: column; align-items: center; }
+  }
+
+  /* ===== SCROLL TO TOP ===== */
+  #scrollTop {
+    position: fixed; bottom: 28px; right: 28px; z-index: 888;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--blue); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; cursor: pointer;
+    box-shadow: 0 4px 16px rgba(74,144,226,.5);
+    opacity: 0; transform: translateY(16px);
+    transition: opacity .3s, transform .3s;
+    border: none;
+  }
+  #scrollTop.show { opacity: 1; transform: translateY(0); }
+  #scrollTop:hover { background: var(--blue-dark); }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="logo-icon">📚</div>
+        BelajarCerdas
+      </a>
+      <ul class="nav-menu">
+        <li><a href="#features">Fitur</a></li>
+        <li><a href="#howto">Cara Pakai</a></li>
+        <li><a href="#preview">Preview</a></li>
+        <li><a href="#pricing">Gratis 100%</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="#" class="btn btn-outline">Masuk</a>
+        <a href="#" class="btn btn-primary">Mulai Belajar 🚀</a>
+      </div>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mobile-close" onclick="toggleMenu()">✕</span>
+  <a href="#features" onclick="toggleMenu()">Fitur</a>
+  <a href="#howto" onclick="toggleMenu()">Cara Pakai</a>
+  <a href="#preview" onclick="toggleMenu()">Preview</a>
+  <a href="#pricing" onclick="toggleMenu()">Gratis 100%</a>
+  <a href="#" onclick="toggleMenu()">Masuk</a>
+  <a href="#cta" class="btn btn-primary" onclick="toggleMenu()">Daftar Gratis 🎉</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-deco hero-deco-1"></div>
+  <div class="hero-deco hero-deco-2"></div>
+  <div class="hero-deco hero-deco-3"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content reveal-left">
+        <div class="hero-badge">🎁 100% Gratis — Tanpa Biaya, Tanpa Batas!</div>
+        <h1 class="hero-title">
+          Belajar Lebih <span class="highlight">Seru</span>, Lebih Mudah, dan Lebih
+          <span style="color:var(--green)"> Menyenangkan!</span>
+        </h1>
+        <p class="hero-desc">
+          BelajarCerdas adalah platform e-learning <strong>100% GRATIS</strong> khusus siswa SD kelas 1–6 seluruh Indonesia.
+          Tidak ada biaya, tidak ada batasan — semua materi, soal latihan, dan fitur terbuka penuh untuk semua anak! 🎮
+        </p>
+        <div class="hero-btns">
+          <a href="#cta" class="btn btn-yellow" style="font-size:1.05rem;padding:16px 32px">🎒 Daftar Sebagai Siswa</a>
+          <a href="#cta" class="btn btn-outline" style="font-size:1.05rem;padding:16px 32px">👩‍🏫 Masuk Sebagai Guru</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">50K+</div>
+            <div class="stat-label">Siswa Aktif</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">1.200+</div>
+            <div class="stat-label">Soal Latihan</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">6 Mapel</div>
+            <div class="stat-label">Mata Pelajaran</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">4.9 ⭐</div>
+            <div class="stat-label">Rating Pengguna</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Illustration SVG -->
+      <div class="hero-visual reveal-right">
+        <div class="hero-scene">
+          <!-- Main Illustration -->
+          <svg viewBox="0 0 460 420" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;animation:float1 6s ease-in-out infinite;">
+            <!-- Background circle -->
+            <circle cx="230" cy="220" r="190" fill="#daeeff" opacity=".6"/>
+            <!-- Desk -->
+            <rect x="90" y="280" width="280" height="20" rx="10" fill="#b0bec5"/>
+            <rect x="120" y="300" width="20" height="60" rx="6" fill="#90a4ae"/>
+            <rect x="320" y="300" width="20" height="60" rx="6" fill="#90a4ae"/>
+            <!-- Laptop -->
+            <rect x="140" y="200" width="180" height="120" rx="14" fill="#1565C0"/>
+            <rect x="148" y="208" width="164" height="104" rx="8" fill="#e8f5ff"/>
+            <!-- Screen content -->
+            <rect x="158" y="218" width="144" height="14" rx="4" fill="#4A90E2" opacity=".8"/>
+            <rect x="158" y="238" width="100" height="8" rx="4" fill="#e0e0e0"/>
+            <rect x="158" y="252" width="80" height="8" rx="4" fill="#e0e0e0"/>
+            <rect x="158" y="268" width="120" height="8" rx="4" fill="#e0e0e0"/>
+            <rect x="158" y="286" width="60" height="18" rx="9" fill="#4CAF50"/>
+            <!-- Laptop base -->
+            <rect x="120" y="318" width="220" height="14" rx="7" fill="#90a4ae"/>
+            <!-- Kid character -->
+            <!-- Body -->
+            <ellipse cx="230" cy="175" rx="40" ry="48" fill="#FFB74D"/>
+            <!-- Head -->
+            <circle cx="230" cy="118" r="42" fill="#FFCC80"/>
+            <!-- Hair -->
+            <ellipse cx="230" cy="82" rx="42" ry="22" fill="#5D4037"/>
+            <rect x="188" y="82" width="20" height="30" rx="10" fill="#5D4037"/>
+            <rect x="252" y="82" width="20" height="30" rx="10" fill="#5D4037"/>
+            <!-- Eyes -->
+            <circle cx="218" cy="118" r="7" fill="white"/>
+            <circle cx="242" cy="118" r="7" fill="white"/>
+            <circle cx="220" cy="119" r="4" fill="#333"/>
+            <circle cx="244" cy="119" r="4" fill="#333"/>
+            <circle cx="221" cy="117" r="1.5" fill="white"/>
+            <circle cx="245" cy="117" r="1.5" fill="white"/>
+            <!-- Smile -->
+            <path d="M218 132 Q230 142 242 132" stroke="#7b4f2c" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <!-- Rosy cheeks -->
+            <circle cx="208" cy="128" r="7" fill="#FFAB91" opacity=".6"/>
+            <circle cx="252" cy="128" r="7" fill="#FFAB91" opacity=".6"/>
+            <!-- Shirt -->
+            <rect x="195" y="155" width="70" height="60" rx="16" fill="#4A90E2"/>
+            <text x="215" y="192" font-size="20" fill="white">✏️</text>
+            <!-- Arms -->
+            <ellipse cx="175" cy="185" rx="18" ry="10" fill="#FFB74D" transform="rotate(-30 175 185)"/>
+            <ellipse cx="285" cy="185" rx="18" ry="10" fill="#FFB74D" transform="rotate(30 285 185)"/>
+            <!-- Pencil in hand -->
+            <rect x="168" y="193" width="6" height="30" rx="3" fill="#FFD700" transform="rotate(-20 168 193)"/>
+            <polygon points="166,223 172,223 169,233" fill="#FF7043"/>
+            <!-- Stars / sparkles -->
+            <text x="300" y="100" font-size="24" fill="#FFD700" style="animation:wiggle 2s infinite">✨</text>
+            <text x="100" y="140" font-size="18" fill="#4CAF50" style="animation:bounce 2s infinite">⭐</text>
+            <text x="330" y="200" font-size="16" fill="#FF7043">🌟</text>
+          </svg>
+
+          <!-- Floating Badges -->
+          <div class="floating-badge badge-score">
+            🏆 Skor: <strong style="color:var(--blue)">98/100</strong>
+          </div>
+          <div class="floating-badge badge-level">
+            ⚡ Level <strong style="color:var(--orange)">Bintang 5</strong>
+          </div>
+          <div class="floating-badge badge-streak">
+            🔥 Streak <strong style="color:var(--pink)">7 hari!</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section id="features">
+  <div class="container">
+    <div class="features-head reveal">
+      <div class="section-tag">🚀 Fitur Platform</div>
+      <h2 class="section-title" style="margin-bottom:14px">Semua yang Kamu Butuhkan <br>Ada di Sini!</h2>
+      <p class="section-sub" style="margin:0 auto">Fitur lengkap untuk siswa belajar dengan menyenangkan dan guru memantau perkembangan dengan mudah.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal" style="transition-delay:.05s">
+        <div class="feature-icon fi-1">📚</div>
+        <div class="feature-title">Materi Pelajaran Interaktif</div>
+        <p class="feature-desc">Video pembelajaran, teks bergambar, dan animasi yang mudah dipahami siswa SD. Tersedia untuk Matematika, IPA, IPS, B. Indonesia, PKn & Agama.</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:.1s">
+        <div class="feature-icon fi-2">📝</div>
+        <div class="feature-title">Latihan Soal & Kuis Otomatis</div>
+        <p class="feature-desc">Soal pilihan ganda, isian singkat, dan benar/salah. Jawaban langsung dikoreksi otomatis dan skor ditampilkan ke siswa secara real-time.</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:.15s">
+        <div class="feature-icon fi-3">🏆</div>
+        <div class="feature-title">Sistem Poin & Lencana Prestasi</div>
+        <p class="feature-desc">Kumpulkan poin setiap menjawab soal. Dapatkan lencana "Bintang Matematika", "Jagoan IPA", dan raih posisi teratas di papan peringkat kelas!</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:.2s">
+        <div class="feature-icon fi-4">👩‍🏫</div>
+        <div class="feature-title">Dashboard Khusus Guru/Admin</div>
+        <p class="feature-desc">Guru dapat membuat soal baru, mengelola kelas, melihat daftar siswa, dan memantau semua aktivitas belajar hanya dari satu dashboard.</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:.25s">
+        <div class="feature-icon fi-5">🔑</div>
+        <div class="feature-title">Kunci Jawaban untuk Guru</div>
+        <p class="feature-desc">Hanya guru/admin yang dapat mengakses kunci jawaban lengkap. Tersedia untuk semua soal yang telah dibuat di platform, aman dan terlindungi.</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:.3s">
+        <div class="feature-icon fi-6">📊</div>
+        <div class="feature-title">Laporan Nilai & Progress Siswa</div>
+        <p class="feature-desc">Laporan perkembangan belajar tiap siswa secara grafik. Ekspor ke PDF/Excel untuk dibagikan kepada orang tua atau arsip sekolah.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section id="howto">
+  <div class="container">
+    <div class="howto-head reveal">
+      <div class="section-tag">📖 Cara Menggunakan</div>
+      <h2 class="section-title" style="margin-bottom:14px">Mulai Belajar dalam <span style="color:var(--blue)">3 Langkah</span> Mudah!</h2>
+      <p class="section-sub" style="margin:0 auto">Daftar, pilih pelajaran, dan langsung kerjakan soal. Semudah itu! 🎯</p>
+    </div>
+    <div class="steps-row">
+      <div class="step-item reveal" style="transition-delay:.05s">
+        <div class="step-num step-num-1">1</div>
+        <div class="step-icon">🎒</div>
+        <div class="step-title">Daftar & Buat Akun</div>
+        <p class="step-desc">Buat akun sebagai Siswa atau Guru. Proses registrasi mudah dan cepat, hanya butuh nama & email sekolah.</p>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item reveal" style="transition-delay:.15s">
+        <div class="step-num step-num-2">2</div>
+        <div class="step-icon">✏️</div>
+        <div class="step-title">Pilih Mapel & Kerjakan Soal</div>
+        <p class="step-desc">Pilih mata pelajaran, baca materi, lalu kerjakan latihan soal. Jawaban diperiksa otomatis saat submit!</p>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item reveal" style="transition-delay:.25s">
+        <div class="step-num step-num-3">3</div>
+        <div class="step-icon">🏅</div>
+        <div class="step-title">Lihat Hasil & Tingkatkan Nilai</div>
+        <p class="step-desc">Skor langsung muncul, poin bertambah, dan lencana baru terbuka. Terus berlatih untuk jadi juara kelas!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PREVIEW DASHBOARD ===== -->
+<section id="preview">
+  <div class="container">
+    <div class="preview-head reveal">
+      <div class="section-tag">💻 Preview Dashboard</div>
+      <h2 class="section-title" style="margin-bottom:14px">Intip Tampilan <span style="color:var(--blue)">Platform-nya</span>!</h2>
+      <p class="section-sub" style="margin:0 auto">Desain ramah anak yang intuitif untuk siswa, dan powerful untuk guru.</p>
+    </div>
+    <div class="tab-btns reveal">
+      <button class="tab-btn active" onclick="switchTab('student',this)">🎒 Tampilan Siswa</button>
+      <button class="tab-btn" onclick="switchTab('teacher',this)">👩‍🏫 Tampilan Guru/Admin</button>
+    </div>
+
+    <!-- STUDENT TAB -->
+    <div class="tab-content active" id="tab-student">
+      <div class="mock-browser reveal" style="transition-delay:.1s">
+        <div class="mock-topbar">
+          <span class="mock-dot mock-dot-r"></span>
+          <span class="mock-dot mock-dot-y"></span>
+          <span class="mock-dot mock-dot-g"></span>
+          <div class="mock-url">🔒 belajarcerdas.id/siswa/latihan</div>
+        </div>
+        <div class="mock-body">
+          <div class="mock-sidebar">
+            <div class="mock-avatar">🧒</div>
+            <div class="mock-nav-item active">📚 Belajar</div>
+            <div class="mock-nav-item">📝 Latihan</div>
+            <div class="mock-nav-item">🏆 Prestasi</div>
+            <div class="mock-nav-item">📊 Nilai</div>
+            <div class="mock-nav-item">⚙️ Profil</div>
+          </div>
+          <div class="mock-main">
+            <div class="mock-section-title">📝 Latihan Soal — Matematika Kelas 4</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.82rem;color:var(--text-muted)">
+              <span>Progress: Soal 2 dari 10</span>
+              <span style="color:var(--blue);font-weight:700">⏱ 12:45</span>
+            </div>
+            <div class="mock-progress-bar">
+              <div class="mock-progress-fill" id="progressFill" style="width:20%"></div>
+            </div>
+            <div class="mock-question">
+              <div class="mock-q-text">2. Hasil dari 48 ÷ 6 + 15 × 2 adalah…</div>
+              <div class="mock-options">
+                <div class="mock-opt" onclick="selectOpt(this)">
+                  <div class="mock-opt-letter">A</div> 38
+                </div>
+                <div class="mock-opt selected" onclick="selectOpt(this)">
+                  <div class="mock-opt-letter">B</div> 38 (koreksi: <strong>8 + 30 = 38</strong>)
+                </div>
+                <div class="mock-opt" onclick="selectOpt(this)">
+                  <div class="mock-opt-letter">C</div> 46
+                </div>
+                <div class="mock-opt" onclick="selectOpt(this)">
+                  <div class="mock-opt-letter">D</div> 54
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;" class="mock-submit">
+              <button onclick="nextQuestion()" style="padding:10px 24px;border-radius:50px;background:var(--blue);color:white;border:none;font-weight:700;font-size:.88rem;cursor:pointer;transition:.2s" onmouseover="this.style.background='var(--blue-dark)'" onmouseout="this.style.background='var(--blue)'">Soal Berikutnya ▶</button>
+              <span style="font-size:.82rem;color:var(--text-muted)">Poin terkumpul: <strong style="color:var(--orange)">⚡ 140</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEACHER TAB -->
+    <div class="tab-content" id="tab-teacher">
+      <div class="mock-browser reveal">
+        <div class="mock-topbar">
+          <span class="mock-dot mock-dot-r"></span>
+          <span class="mock-dot mock-dot-y"></span>
+          <span class="mock-dot mock-dot-g"></span>
+          <div class="mock-url">🔒 belajarcerdas.id/guru/dashboard</div>
+        </div>
+        <div class="mock-body">
+          <div class="mock-sidebar">
+            <div class="mock-avatar">👩‍🏫</div>
+            <div class="mock-nav-item active">📊 Dashboard</div>
+            <div class="mock-nav-item">📝 Buat Soal</div>
+            <div class="mock-nav-item">🔑 Kunci Jawaban</div>
+            <div class="mock-nav-item">👥 Data Siswa</div>
+            <div class="mock-nav-item">📥 Ekspor Nilai</div>
+          </div>
+          <div class="mock-main">
+            <div class="mock-answer-key">
+              <h4>🔑 Kunci Jawaban — Matematika Kelas 4 (Soal Set #3)</h4>
+              <div class="answer-row">
+                <div class="answer-chip">1: B</div>
+                <div class="answer-chip">2: A</div>
+                <div class="answer-chip">3: C</div>
+                <div class="answer-chip">4: D</div>
+                <div class="answer-chip">5: B</div>
+                <div class="answer-chip">6: A</div>
+                <div class="answer-chip">7: C</div>
+                <div class="answer-chip">8: B</div>
+                <div class="answer-chip">9: D</div>
+                <div class="answer-chip">10: A</div>
+              </div>
+            </div>
+            <div class="mock-section-title">👥 Nilai Siswa — Kelas 4A</div>
+            <table class="mock-table">
+              <thead>
+                <tr>
+                  <th>No</th><th>Nama Siswa</th><th>Mapel</th><th>Nilai</th><th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>🧒 Andi Pratama</td><td>Matematika</td><td><span class="score-badge score-a">95</span></td><td style="color:var(--green);font-weight:700">✅ Selesai</td></tr>
+                <tr><td>2</td><td>👧 Siti Rahayu</td><td>Matematika</td><td><span class="score-badge score-a">88</span></td><td style="color:var(--green);font-weight:700">✅ Selesai</td></tr>
+                <tr><td>3</td><td>🧒 Budi Santoso</td><td>Matematika</td><td><span class="score-badge score-b">75</span></td><td style="color:var(--green);font-weight:700">✅ Selesai</td></tr>
+                <tr><td>4</td><td>👧 Dewi Lestari</td><td>Matematika</td><td><span class="score-badge score-c">62</span></td><td style="color:var(--orange);font-weight:700">🔄 Revisi</td></tr>
+                <tr><td>5</td><td>🧒 Rafi Nugroho</td><td>Matematika</td><td>—</td><td style="color:#CBD5E0;font-weight:700">⏳ Belum</td></tr>
+              </tbody>
+            </table>
+            <button class="mock-export-btn">📥 Ekspor Nilai ke Excel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div class="container">
+    <div class="testi-head reveal">
+      <div class="section-tag">💬 Kata Mereka</div>
+      <h2 class="section-title" style="margin-bottom:14px">Disukai Siswa, Guru, <span style="color:var(--green)">dan Orang Tua!</span></h2>
+      <p class="section-sub" style="margin:0 auto">Ribuan keluarga telah merasakan manfaat belajar bersama BelajarCerdas. 🌈</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal" style="transition-delay:.05s">
+        <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testi-text">"Aku suka banget BelajarCerdas! Soalnya seru dan ada poin-nya. Aku sekarang juara 1 di kelas karena rajin latihan di sini. Makasih BelajarCerdas! 🏆"</p>
+        <div class="testi-author">
+          <div class="testi-avatar av-1">🧒</div>
+          <div>
+            <div class="testi-name">Andi, Kelas 5 SD</div>
+            <div class="testi-role">🎒 Siswa — Surabaya</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.12s">
+        <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testi-text">"Anak saya tadinya malas belajar, tapi sejak pakai BelajarCerdas dia malah minta belajar sendiri tiap malam. Nilai-nilainya langsung naik drastis! Sangat direkomendasikan."</p>
+        <div class="testi-author">
+          <div class="testi-avatar av-2">👩</div>
+          <div>
+            <div class="testi-name">Ibu Ratna</div>
+            <div class="testi-role">👨‍👩‍👧 Orang Tua — Jakarta</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.2s">
+        <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testi-text">"Sebagai guru, platform ini sangat membantu. Saya bisa buat soal, lihat nilai siswa, dan ekspor laporan dalam hitungan menit. Dashboard-nya intuitif dan lengkap!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar av-3">👩‍🏫</div>
+          <div>
+            <div class="testi-name">Bu Sari, S.Pd</div>
+            <div class="testi-role">👩‍🏫 Guru Kelas 4 — Bandung</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KOMITMEN GRATIS ===== -->
+<section id="pricing" style="padding:100px 0;background:white;">
+  <div class="container">
+    <div class="pricing-head reveal" style="text-align:center;margin-bottom:56px">
+      <div class="section-tag" style="background:#E8F5E9;color:#2E7D32">💚 Komitmen Kami</div>
+      <h2 class="section-title" style="margin-bottom:14px">
+        <span style="color:var(--green)">100% Gratis</span> — Selamanya,<br>untuk Semua Anak Indonesia
+      </h2>
+      <p class="section-sub" style="margin:0 auto">
+        Kami percaya setiap anak berhak mendapat pendidikan berkualitas tanpa terkendala biaya.
+        Tidak ada paket berbayar, tidak ada fitur terkunci, tidak ada batas akses.
+      </p>
+    </div>
+
+    <!-- Big Free Banner -->
+    <div class="reveal" style="
+      background: linear-gradient(135deg, #1B8A2E 0%, #2E9E45 50%, #4CAF50 100%);
+      border-radius: 32px; padding: 56px 40px; text-align: center;
+      position: relative; overflow: hidden; margin-bottom: 48px;
+      box-shadow: 0 20px 60px rgba(76,175,80,.3);
+    ">
+      <!-- Decorative circles -->
+      <div style="position:absolute;width:300px;height:300px;background:rgba(255,255,255,.06);border-radius:50%;top:-120px;left:-80px;"></div>
+      <div style="position:absolute;width:200px;height:200px;background:rgba(255,255,255,.06);border-radius:50%;bottom:-80px;right:-40px;animation:float1 7s ease-in-out infinite"></div>
+      <div style="position:relative;z-index:1">
+        <div style="font-size:4.5rem;margin-bottom:12px;animation:bounce 2s ease-in-out infinite">🎁</div>
+        <div style="
+          font-family:var(--font-main); font-size:clamp(3rem,8vw,6rem); font-weight:800;
+          color:white; line-height:1; margin-bottom:8px;
+          text-shadow: 0 4px 20px rgba(0,0,0,.2);
+        ">GRATIS</div>
+        <div style="font-family:var(--font-main);font-size:1.4rem;font-weight:700;color:rgba(255,255,255,.9);margin-bottom:4px;">Rp 0 — Selamanya Tanpa Biaya</div>
+        <div style="color:rgba(255,255,255,.75);font-size:1rem;margin-bottom:32px;">Tidak ada kartu kredit · Tidak ada langganan · Tidak ada biaya tersembunyi</div>
+        <a href="#cta" class="btn" style="background:white;color:#1B8A2E;font-size:1.1rem;padding:18px 44px;box-shadow:0 8px 32px rgba(0,0,0,.2)">
+          🎒 Daftar Sekarang — Gratis!
+        </a>
+      </div>
+    </div>
+
+    <!-- What's Free Grid -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;" id="free-grid">
+
+      <div class="reveal" style="transition-delay:.05s;background:#F0FFF4;border:2px solid #C8E6C9;border-radius:24px;padding:28px 24px;text-align:center;">
+        <div style="font-size:2.4rem;margin-bottom:12px;animation:float1 5s ease-in-out infinite">📚</div>
+        <div style="font-family:var(--font-main);font-weight:800;font-size:1.05rem;color:#1B5E20;margin-bottom:8px">Semua Mata Pelajaran</div>
+        <p style="font-size:.88rem;color:#388E3C;line-height:1.6">Matematika, IPA, IPS, B. Indonesia, PKn & Agama untuk kelas 1–6. Semua terbuka penuh.</p>
+        <div style="margin-top:14px;font-family:var(--font-main);font-size:1.6rem;font-weight:800;color:var(--green)">✅ GRATIS</div>
+      </div>
+
+      <div class="reveal" style="transition-delay:.1s;background:#F0FFF4;border:2px solid #C8E6C9;border-radius:24px;padding:28px 24px;text-align:center;">
+        <div style="font-size:2.4rem;margin-bottom:12px;animation:float2 6s ease-in-out infinite">📝</div>
+        <div style="font-family:var(--font-main);font-weight:800;font-size:1.05rem;color:#1B5E20;margin-bottom:8px">Soal Latihan Tak Terbatas</div>
+        <p style="font-size:.88rem;color:#388E3C;line-height:1.6">1.200+ soal pilihan ganda, isian singkat & benar/salah. Tidak ada kuota harian maupun bulanan.</p>
+        <div style="margin-top:14px;font-family:var(--font-main);font-size:1.6rem;font-weight:800;color:var(--green)">✅ GRATIS</div>
+      </div>
+
+      <div class="reveal" style="transition-delay:.15s;background:#F0FFF4;border:2px solid #C8E6C9;border-radius:24px;padding:28px 24px;text-align:center;">
+        <div style="font-size:2.4rem;margin-bottom:12px;animation:float3 5.5s ease-in-out infinite">🎬</div>
+        <div style="font-family:var(--font-main);font-weight:800;font-size:1.05rem;color:#1B5E20;margin-bottom:8px">Video Pembelajaran</div>
+        <p style="font-size:.88rem;color:#388E3C;line-height:1.6">Ratusan video animasi berkualitas tinggi untuk setiap topik — bisa ditonton kapan saja dan berulang kali.</p>
+        <div style="margin-top:14px;font-family:var(--font-main);font-size:1.6rem;font-weight:800;color:var(--green)">✅ GRATIS</div>
+      </div>
+
+      <div class="reveal" style="transition-delay:.2s;background:#F0FFF4;border:2px solid #C8E6C9;border-radius:24px;padding:28px 24px;text-align:center;">
+        <div style="font-size:2.4rem;margin-bottom:12px;animation:float1 4.5s ease-in-out infinite;animation-delay:.5s">🏆</div>
+        <div style="font-family:var(--font-main);font-weight:800;font-size:1.05rem;color:#1B5E20;margin-bottom:8px">Sistem Poin & Lencana</div>
+        <p style="font-size:.88rem;color:#388E3C;line-height:1.6">Gamifikasi penuh — kumpulkan poin, raih lencana prestasi, dan bersaing di papan peringkat kelas.</p>
+        <div style="margin-top:14px;font-family:var(--font-main);font-size:1.6rem;font-weight:800;color:var(--green)">✅ GRATIS</div>
+      </div>
+
+      <div class="reveal" style="transition-delay:.25s;background:#F0FFF4;border:2px solid #C8E6C9;border-radius:24px;padding:28px 24px;text-align:center;">
+        <div style="font-size:2.4rem;margin-bottom:12px;animation:float2 5s ease-in-out infinite;animation-delay:.8s">👩‍🏫</div>
+        <div style="font-family:var(--font-main);font-weight:800;font-size:1.05rem;color:#1B5E20;margin-bottom:8px">Dashboard Guru Lengkap</div>
+        <p style="font-size:.88rem;color:#388E3C;line-height:1.6">Buat soal, pantau nilai siswa, akses kunci jawaban, dan ekspor laporan PDF/Excel — semua gratis.</p>
+        <div style="margin-top:14px;font-family:var(--font-main);font-size:1.6rem;font-weight:800;color:var(--green)">✅ GRATIS</div>
+      </div>
+
+      <div class="reveal" style="transition-delay:.3s;background:#F0FFF4;border:2px solid #C8E6C9;border-radius:24px;padding:28px 24px;text-align:center;">
+        <div style="font-size:2.4rem;margin-bottom:12px;animation:float3 6s ease-in-out infinite;animation-delay:1s">📊</div>
+        <div style="font-family:var(--font-main);font-weight:800;font-size:1.05rem;color:#1B5E20;margin-bottom:8px">Laporan & Progress Siswa</div>
+        <p style="font-size:.88rem;color:#388E3C;line-height:1.6">Grafik perkembangan belajar tiap siswa, analitik kelas, dan laporan lengkap untuk orang tua.</p>
+        <div style="margin-top:14px;font-family:var(--font-main);font-size:1.6rem;font-weight:800;color:var(--green)">✅ GRATIS</div>
+      </div>
+
+    </div>
+
+    <!-- Why Free Section -->
+    <div class="reveal" style="
+      margin-top:56px; background:linear-gradient(135deg,#EBF4FF,#E8F5E9);
+      border-radius:28px; padding:48px 40px;
+      display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;
+    " id="why-free-block">
+      <div>
+        <div class="section-tag" style="background:#E3F2FD;color:#1565C0">💡 Mengapa Gratis?</div>
+        <h3 style="font-family:var(--font-main);font-size:1.7rem;font-weight:800;margin-bottom:16px;line-height:1.3;">
+          Karena Setiap Anak Berhak<br><span style="color:var(--blue)">Belajar Tanpa Batas</span>
+        </h3>
+        <p style="color:var(--text-muted);line-height:1.8;font-size:.95rem;margin-bottom:20px;">
+          Kami membangun BelajarCerdas dengan satu misi utama: <strong>menghapus kesenjangan pendidikan</strong> di Indonesia.
+          Anak di kota besar dan desa terpencil harus punya akses yang sama terhadap materi berkualitas.
+        </p>
+        <p style="color:var(--text-muted);line-height:1.8;font-size:.95rem;">
+          Platform ini didukung oleh donasi, kemitraan CSR, dan semangat gotong-royong para guru & relawan.
+          Selama ada dukungan komunitas, BelajarCerdas akan <strong>selalu gratis untuk semua.</strong>
+        </p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="background:white;border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 16px rgba(74,144,226,.1)">
+          <div style="font-size:1.8rem">🌏</div>
+          <div>
+            <div style="font-family:var(--font-main);font-weight:700;font-size:.95rem">Untuk Seluruh Indonesia</div>
+            <div style="font-size:.82rem;color:var(--text-muted)">Dari Sabang sampai Merauke — tidak ada diskriminasi akses</div>
+          </div>
+        </div>
+        <div style="background:white;border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 16px rgba(76,175,80,.1)">
+          <div style="font-size:1.8rem">👨‍👩‍👧</div>
+          <div>
+            <div style="font-family:var(--font-main);font-weight:700;font-size:.95rem">Tidak Ada Biaya Tersembunyi</div>
+            <div style="font-size:.82rem;color:var(--text-muted)">Tidak ada langganan, iklan berbayar, atau in-app purchase</div>
+          </div>
+        </div>
+        <div style="background:white;border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 16px rgba(255,215,0,.2)">
+          <div style="font-size:1.8rem">♾️</div>
+          <div>
+            <div style="font-family:var(--font-main);font-weight:700;font-size:.95rem">Tidak Ada Batasan Apapun</div>
+            <div style="font-size:.82rem;color:var(--text-muted)">Semua fitur, semua mapel, semua soal — tidak ada yang dikunci</div>
+          </div>
+        </div>
+        <div style="background:white;border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 16px rgba(255,112,67,.1)">
+          <div style="font-size:1.8rem">🤝</div>
+          <div>
+            <div style="font-family:var(--font-main);font-weight:700;font-size:.95rem">Didukung Komunitas</div>
+            <div style="font-size:.82rem;color:var(--text-muted)">Guru, relawan, dan donatur yang percaya pada pendidikan merata</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  @media(max-width:768px){
+    #free-grid { grid-template-columns:1fr!important; }
+    #why-free-block { grid-template-columns:1fr!important; }
+  }
+  @media(max-width:480px){
+    #free-grid { grid-template-columns:1fr!important; }
+  }
+</style>
+
+<!-- ===== CTA ===== -->
+<section id="cta">
+  <div class="cta-deco cta-deco-1"></div>
+  <div class="cta-deco cta-deco-2"></div>
+  <div class="container" style="position:relative;z-index:1">
+    <div class="reveal">
+      <div class="cta-tag">🎁 Gratis Selamanya — Tanpa Syarat, Tanpa Batas!</div>
+      <h2 class="cta-title">
+        Bergabung Sekarang dan<br>
+        Mulai <span>Perjalanan Belajarmu!</span>
+      </h2>
+      <p class="cta-desc">
+        Lebih dari 50.000 siswa SD sudah merasakan serunya belajar bersama BelajarCerdas — semuanya gratis.
+        Tidak ada biaya pendaftaran, tidak ada tagihan bulanan, tidak ada fitur yang dikunci. <strong style="color:var(--yellow)">Semua untuk semua anak Indonesia! 🇮🇩</strong>
+      </p>
+      <div class="cta-btns">
+        <a href="#" class="btn btn-yellow" style="font-size:1.1rem;padding:18px 40px">🎒 Daftar Gratis Sekarang!</a>
+        <a href="#preview" class="btn btn-white" style="font-size:1.1rem;padding:18px 40px">👀 Lihat Demo</a>
+      </div>
+      <p class="cta-note">✅ Gratis selamanya &nbsp;·&nbsp; ✅ Tidak ada kartu kredit &nbsp;·&nbsp; ✅ Semua fitur terbuka penuh &nbsp;·&nbsp; ✅ Aman untuk anak-anak</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="logo-icon">📚</div>
+          BelajarCerdas
+        </div>
+        <p>Platform e-learning <strong>100% GRATIS</strong> untuk siswa Sekolah Dasar di Indonesia. Tidak ada biaya, tidak ada batasan — semua anak berhak belajar! 🌟🇮🇩</p>
+        <div class="social-links">
+          <div class="social-link">📘</div>
+          <div class="social-link">📸</div>
+          <div class="social-link">🐦</div>
+          <div class="social-link">▶️</div>
+          <div class="social-link">💬</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#">Fitur</a></li>
+          <li><a href="#pricing">Gratis 100%</a></li>
+          <li><a href="#">Demo</a></li>
+          <li><a href="#">Update Terbaru</a></li>
+          <li><a href="#">Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Sumber Belajar</h4>
+        <ul>
+          <li><a href="#">Materi SD Kelas 1–6</a></li>
+          <li><a href="#">Bank Soal Latihan</a></li>
+          <li><a href="#">Video Pembelajaran</a></li>
+          <li><a href="#">Tryout Online</a></li>
+          <li><a href="#">Panduan Guru</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Bantuan</h4>
+        <ul>
+          <li><a href="#">Pusat Bantuan</a></li>
+          <li><a href="#">Kontak Kami</a></li>
+          <li><a href="#">Kebijakan Privasi</a></li>
+          <li><a href="#">Syarat & Ketentuan</a></li>
+          <li><a href="#">📞 0800-BELAJAR</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 BelajarCerdas. Dibuat dengan ❤️ untuk pendidikan Indonesia yang merata 🇮🇩 — Gratis Selamanya</p>
+      <div class="footer-badge">
+        <span>💚 Gratis Selamanya</span>
+        <span>·</span>
+        <span>🔒 SSL Aman</span>
+        <span>·</span>
+        <span>👶 Aman untuk Anak</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to Top -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  /* ===== NAVBAR SCROLL ===== */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+    document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400);
+  });
+
+  /* ===== MOBILE MENU ===== */
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  /* ===== INTERSECTION OBSERVER ===== */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+  /* ===== TAB SWITCHER ===== */
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  /* ===== MOCK QUIZ INTERACTION ===== */
+  function selectOpt(el) {
+    el.closest('.mock-options').querySelectorAll('.mock-opt').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  let questionNo = 2;
+  function nextQuestion() {
+    if (questionNo >= 10) {
+      alert('🎉 Selamat! Kamu sudah menyelesaikan semua 10 soal!\n⚡ Total Poin: 190\n🏆 Skor: 90/100');
+      questionNo = 1;
+    } else {
+      questionNo++;
+    }
+    const pct = (questionNo / 10) * 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.querySelector('.mock-q-text').textContent = `${questionNo}. ${demoQuestions[questionNo - 1] || 'Berapakah hasil dari 7 × 8 − 16?'}`;
+    document.querySelectorAll('.mock-opt').forEach(o => o.classList.remove('selected'));
+  }
+
+  const demoQuestions = [
+    '1. Berapa hasil dari 25 + 37?',
+    '2. Hasil dari 48 ÷ 6 + 15 × 2 adalah…',
+    '3. Sebuah persegi memiliki sisi 9 cm. Berapakah luasnya?',
+    '4. 3/4 + 1/4 = …',
+    '5. Jika 5 × □ = 60, maka □ adalah…',
+    '6. Bilangan prima antara 10 dan 20 adalah…',
+    '7. Hasil dari 2³ + 4² adalah…',
+    '8. KPK dari 4 dan 6 adalah…',
+    '9. 25% dari 200 adalah…',
+    '10. Keliling lingkaran dengan jari-jari 7 cm adalah… (π = 22/7)',
+  ];
+
+  /* ===== SMOOTH SCROLL for anchor links ===== */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  /* ===== STAGGER ANIMATION DELAYS ===== */
+  document.querySelectorAll('.features-grid .feature-card').forEach((c, i) => {
+    c.style.transitionDelay = (i * 0.07) + 's';
+  });
+</script>
+</body>
+</html>
